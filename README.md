@@ -23,15 +23,15 @@ This project:
 
 Under the risk-neutral measure $\mathbb{Q}$, with zero dividends and a deterministic jump size $\gamma$, the stock follows
 
-$$\frac{dS_t}{S_t} = \left(r - \lambda^{\mathbb{Q}}\gamma\right)dt + \sigma\, dW_t^{\mathbb{Q}} + \gamma\, dN_t,$$
+$$\frac{dS_t}{S_t} = (r - \lambda^{\mathbb{Q}} \gamma) \, dt + \sigma \, dW_t^{\mathbb{Q}} + \gamma \, dN_t$$
 
 where $N_t$ is a Poisson process with intensity $\lambda^{\mathbb{Q}}$. With $\gamma < 0$ the jumps are downward.
 
 Conditioning on the number of jumps $j \sim \text{Poisson}(\lambda^{\mathbb{Q}} T)$ gives the Merton series for the European call:
 
-$$C(S_0, K, T) = \sum_{j=0}^{\infty} \frac{e^{-\lambda^{\mathbb{Q}} T}\,(\lambda^{\mathbb{Q}} T)^j}{j!}\; \mathrm{BS}_{\mathrm{call}}\!\left(S_0 (1+\gamma)^j,\, K,\, T,\, \sigma,\, r,\, \lambda^{\mathbb{Q}}\gamma\right),$$
+$$C(S_0, K, T) = \sum_{j=0}^{\infty} \frac{e^{-\lambda^{\mathbb{Q}} T} (\lambda^{\mathbb{Q}} T)^j}{j!} \, \mathrm{BS}_\text{call} \left(S_0 (1+\gamma)^j, K, T, \sigma, r, \lambda^{\mathbb{Q}} \gamma \right)$$
 
-where $\mathrm{BS}_{\mathrm{call}}(\cdot)$ is the Black–Scholes price with effective dividend yield $q_{\mathrm{eff}} = \lambda^{\mathbb{Q}}\gamma$ (negative here, since $\gamma < 0$).
+where `BS_call(·)` is the Black–Scholes price evaluated with an effective dividend yield equal to $\lambda^{\mathbb{Q}} \gamma$ — negative here, since $\gamma < 0$.
 
 A full derivation is provided in [`merton_jump_diffusion_report.pdf`](merton_jump_diffusion_report.pdf).
 
@@ -101,7 +101,7 @@ This matches the theoretical prediction for a Merton jump–diffusion with $\gam
 ## How to run
 
 ```bash
-git clone https://github.com/Theo2Co/merton-jump-diffusion-pricing.git
+git clone https://github.com/Theo2co/merton-jump-diffusion-pricing.git
 cd merton-jump-diffusion-pricing
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
@@ -117,7 +117,7 @@ Requires Python 3.10+.
 
 Group work submitted for *Advanced Derivatives* at EPFL:
 
-- **Théodore Decaux** — [@Theo2Co](https://github.com/Theo2Co) (repository maintainer)
+- **Théodore Decaux** — [@Theo2co](https://github.com/Theo2co) (repository maintainer)
 - **Elias Bourgon**
 - **Jason Santangelo**
 
